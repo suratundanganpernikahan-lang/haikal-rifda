@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Link Undangan - Haikal & Rifda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6B7F5E;
+            --primary-dark: #4A5A40;
+            --primary-light: #8FA67E;
+            --accent: #C4956A;
+            --accent-light: #E2C9A8;
+            --bg: #FAF7F2;
+            --bg-alt: #F0EDE5;
+            --bg-dark: #2C3327;
+            --text: #2E3A2B;
+            --text-light: #5A6654;
+            --white: #ffffff;
+            --wa: #25D366;
+            --wa-dark: #1DA851;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 6px 28px rgba(44, 51, 39, 0.12);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: linear-gradient(160deg, #1C2418 0%, #2C3327 45%, #3A4535 100%);
+            min-height: 100vh;
+            color: var(--text);
+            padding: 32px 16px 60px;
+        }
+
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: var(--white);
+            margin-bottom: 28px;
+        }
+
+        .header .ornament {
+            color: var(--accent-light);
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+            margin-bottom: 6px;
+        }
+
+        .header .subtitle {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: var(--accent-light);
+            margin-bottom: 2px;
+        }
+
+        .header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.7rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 0.95rem;
+            margin-top: 8px;
+        }
+
+        .card {
+            background: var(--bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 26px 24px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(196, 149, 106, 0.25);
+        }
+
+        .card-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(107, 127, 94, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .hint {
+            font-size: 0.84rem;
+            color: var(--text-light);
+            margin-top: 5px;
+            line-height: 1.45;
+        }
+
+        .hint code {
+            background: var(--bg-alt);
+            padding: 1px 6px;
+            border-radius: 4px;
+            color: var(--primary-dark);
+            font-size: 0.83rem;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid rgba(107, 127, 94, 0.35);
+            border-radius: var(--radius-sm);
+            background: var(--white);
+            font-family: 'Lora', serif;
+            font-size: 0.98rem;
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(107, 127, 94, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Lora', serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.15s, opacity 0.2s, background-color 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background: var(--bg-alt);
+            color: var(--text);
+            border: 1px solid rgba(107, 127, 94, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: #e5e0d4;
+        }
+
+        .btn-wa {
+            background: var(--wa);
+            color: var(--white);
+        }
+
+        .btn-wa:hover {
+            background: var(--wa-dark);
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 0.85rem;
+        }
+
+        .btn.copied {
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .results-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(107, 127, 94, 0.2);
+        }
+
+        .results-header .card-title {
+            margin: 0;
+            padding: 0;
+            border: none;
+        }
+
+        .count-badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 3px 12px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .guest-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .guest-item {
+            background: var(--white);
+            border: 1px solid rgba(196, 149, 106, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+        }
+
+        .guest-item-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .guest-item-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .guest-item-link {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            word-break: break-all;
+            background: var(--bg);
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(107, 127, 94, 0.18);
+            margin-bottom: 12px;
+        }
+
+        .guest-item-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-light);
+            padding: 24px 10px;
+            font-style: italic;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            color: var(--accent-light);
+            text-decoration: none;
+            font-size: 0.92rem;
+            margin-top: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 20px 12px 44px;
+            }
+
+            .card {
+                padding: 20px 16px;
+            }
+
+            .header h1 {
+                font-size: 1.38rem;
+            }
+
+            .guest-item-actions .btn {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="ornament">&#x2766;</div>
+            <p class="subtitle">Haikal &amp; Rifda</p>
+            <h1>Generator Link Undangan</h1>
+            <p>Buat link undangan khusus dengan nama tamu &amp; langsung kirim via WhatsApp.</p>
+        </header>
+
+        <section class="card">
+            <h2 class="card-title">Pengaturan &amp; Nama Tamu</h2>
+
+            <div class="form-group">
+                <label for="baseUrl">Link Utama Undangan</label>
+                <input type="url" id="baseUrl" value="https://suratundanganpernikahan-lang.github.io/haikal-rifda/"
+                    placeholder="https://suratundanganpernikahan-lang.github.io/haikal-rifda/">
+            </div>
+
+            <div class="form-group">
+                <label for="guestNames">Nama Tamu (satu nama per baris)</label>
+                <textarea id="guestNames" rows="5"
+                    placeholder="Contoh:&#10;Budi Santoso&#10;Keluarga Pak Ahmad&#10;Siti &amp; Suami"></textarea>
+                <p class="hint">Bisa isi 1 nama atau banyak nama sekaligus. Setiap baris akan dibuatkan link &amp; tombol WhatsApp sendiri.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="waTemplate">Template Pesan WhatsApp</label>
+                <textarea id="waTemplate" rows="9"></textarea>
+                <p class="hint">Gunakan <code>{nama}</code> untuk nama tamu dan <code>{link}</code> untuk link undangan otomatis.</p>
+                <div class="actions-row">
+                    <button type="button" class="btn btn-secondary btn-sm" id="resetTemplate">Reset Template Default</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="results-header">
+                <h2 class="card-title">Daftar Link Siap Kirim</h2>
+                <span class="count-badge" id="guestCount">0 Tamu</span>
+            </div>
+            <div id="guestList" class="guest-list">
+                <p class="empty-state">Ketik nama tamu di atas untuk membuat link undangan.</p>
+            </div>
+        </section>
+
+        <a href="index.html" class="back-link">&larr; Kembali ke Undangan</a>
+    </div>
+
+    <script>
+        const DEFAULT_TEMPLATE = `Assalamu'alaikum Wr. Wb.
+
+Kepada Yth.
+Bapak/Ibu/Saudara/i *{nama}*
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+
+*Haikal & Rifda*
+Minggu Wage, 28 Maret 2027
+
+Berikut link undangan kami untuk info lengkap acara:
+{link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Wassalamu'alaikum Wr. Wb.`;
+
+        const STORAGE_KEY_TEMPLATE = 'wedding_wa_template_hr';
+        const STORAGE_KEY_BASEURL = 'wedding_base_url_hr';
+
+        const baseUrlInput = document.getElementById('baseUrl');
+        const guestNamesInput = document.getElementById('guestNames');
+        const waTemplateInput = document.getElementById('waTemplate');
+        const resetTemplateBtn = document.getElementById('resetTemplate');
+        const guestListEl = document.getElementById('guestList');
+        const guestCountEl = document.getElementById('guestCount');
+
+        // Load saved template / base URL
+        waTemplateInput.value = localStorage.getItem(STORAGE_KEY_TEMPLATE) || DEFAULT_TEMPLATE;
+        const savedBaseUrl = localStorage.getItem(STORAGE_KEY_BASEURL);
+        if (savedBaseUrl) baseUrlInput.value = savedBaseUrl;
+
+        function buildInviteUrl(name) {
+            let base = baseUrlInput.value.trim();
+            if (!base) base = 'https://suratundanganpernikahan-lang.github.io/haikal-rifda/';
+            try {
+                const url = new URL(base);
+                url.searchParams.set('to', name);
+                return url.toString();
+            } catch {
+                const sep = base.includes('?') ? '&' : '?';
+                return `${base}${sep}to=${encodeURIComponent(name)}`;
+            }
+        }
+
+        function buildMessage(name, link) {
+            const tpl = waTemplateInput.value || DEFAULT_TEMPLATE;
+            return tpl
+                .replaceAll('{nama}', name)
+                .replaceAll('{link}', link);
+        }
+
+        function copyText(text, btn, originalLabel) {
+            const done = () => {
+                btn.textContent = 'Tersalin!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = originalLabel;
+                    btn.classList.remove('copied');
+                }, 1800);
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+
+        function fallbackCopy(text, onDone) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            onDone();
+        }
+
+        function renderList() {
+            const names = guestNamesInput.value
+                .split('\n')
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            guestCountEl.textContent = `${names.length} Tamu`;
+            guestListEl.innerHTML = '';
+
+            if (names.length === 0) {
+                const empty = document.createElement('p');
+                empty.className = 'empty-state';
+                empty.textContent = 'Ketik nama tamu di atas untuk membuat link undangan.';
+                guestListEl.appendChild(empty);
+                return;
+            }
+
+            names.forEach(name => {
+                const link = buildInviteUrl(name);
+                const message = buildMessage(name, link);
+                const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+
+                const item = document.createElement('div');
+                item.className = 'guest-item';
+
+                const top = document.createElement('div');
+                top.className = 'guest-item-top';
+
+                const title = document.createElement('span');
+                title.className = 'guest-item-name';
+                title.textContent = name;
+                top.appendChild(title);
+
+                const preview = document.createElement('a');
+                preview.href = link;
+                preview.target = '_blank';
+                preview.rel = 'noopener';
+                preview.className = 'btn btn-secondary btn-sm';
+                preview.textContent = 'Buka Preview';
+                top.appendChild(preview);
+
+                const linkBox = document.createElement('div');
+                linkBox.className = 'guest-item-link';
+                linkBox.textContent = link;
+
+                const actions = document.createElement('div');
+                actions.className = 'guest-item-actions';
+
+                const btnCopyLink = document.createElement('button');
+                btnCopyLink.type = 'button';
+                btnCopyLink.className = 'btn btn-secondary btn-sm';
+                btnCopyLink.textContent = 'Salin Link';
+                btnCopyLink.addEventListener('click', () => copyText(link, btnCopyLink, 'Salin Link'));
+
+                const btnCopyMsg = document.createElement('button');
+                btnCopyMsg.type = 'button';
+                btnCopyMsg.className = 'btn btn-secondary btn-sm';
+                btnCopyMsg.textContent = 'Salin Pesan';
+                btnCopyMsg.addEventListener('click', () => copyText(message, btnCopyMsg, 'Salin Pesan'));
+
+                const btnWa = document.createElement('a');
+                btnWa.href = waUrl;
+                btnWa.target = '_blank';
+                btnWa.rel = 'noopener';
+                btnWa.className = 'btn btn-wa btn-sm';
+                btnWa.textContent = 'Kirim WhatsApp';
+
+                actions.appendChild(btnCopyLink);
+                actions.appendChild(btnCopyMsg);
+                actions.appendChild(btnWa);
+
+                item.appendChild(top);
+                item.appendChild(linkBox);
+                item.appendChild(actions);
+
+                guestListEl.appendChild(item);
+            });
+        }
+
+        guestNamesInput.addEventListener('input', renderList);
+        baseUrlInput.addEventListener('input', () => {
+            localStorage.setItem(STORAGE_KEY_BASEURL, baseUrlInput.value);
+            renderList();
+        });
+        waTemplateInput.addEventListener('input', () => {
+            localStorage.setItem(STORAGE_KEY_TEMPLATE, waTemplateInput.value);
+            renderList();
+        });
+        resetTemplateBtn.addEventListener('click', () => {
+            waTemplateInput.value = DEFAULT_TEMPLATE;
+            localStorage.setItem(STORAGE_KEY_TEMPLATE, DEFAULT_TEMPLATE);
+            renderList();
+        });
+
+        renderList();
+    </script>
+</body>
+
+</html>

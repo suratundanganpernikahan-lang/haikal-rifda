@@ -24,6 +24,21 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentLightboxIndex = 0;
     const galleryImages = [];
 
+    // ===== GUEST NAME FROM URL (?to=Nama+Tamu atau ?kepada=Nama+Tamu) =====
+    const urlParams = new URLSearchParams(window.location.search);
+    const rawGuestName = urlParams.get('to') || urlParams.get('kepada');
+    if (rawGuestName) {
+        const guestName = rawGuestName.trim();
+        const guestNameEl = document.getElementById('guestName') || document.querySelector('.guest-name');
+        if (guestName && guestNameEl) {
+            guestNameEl.textContent = guestName;
+            const rsvpNameInput = document.getElementById('rsvpName');
+            const wishNameInput = document.getElementById('wishName');
+            if (rsvpNameInput && !rsvpNameInput.value) rsvpNameInput.value = guestName;
+            if (wishNameInput && !wishNameInput.value) wishNameInput.value = guestName;
+        }
+    }
+
     // ===== CREATE FLOATING PETALS =====
     function createPetals(containerId, count = 15) {
         const container = document.getElementById(containerId);
