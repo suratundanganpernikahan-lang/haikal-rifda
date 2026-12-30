@@ -289,11 +289,12 @@ button {
 }
 
 .guest-name {
-    font-family: var(--font-display);
-    font-size: 1.3rem;
+    font-family: var(--font-body);
+    font-size: 1.35rem;
     color: var(--white);
-    font-weight: 500;
-    margin-top: 5px
+    font-weight: 600;
+    margin-top: 5px;
+    text-transform: none
 }
 
 .btn-open {
